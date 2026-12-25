@@ -1,0 +1,19 @@
+# For the cloud VM. Replace USER, the paths and the bucket, then copy to /etc/systemd/system/.
+[Unit]
+Description=Runs the elves and saves their progress to Cloud Storage
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=USER
+WorkingDirectory=/home/USER/agent-failover-harness/harness
+ExecStart=/home/USER/agent-failover-harness/.venv/bin/python -u supervisor.py cloud --store gs://YOUR-BUCKET --agent all --live
+Restart=always
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
